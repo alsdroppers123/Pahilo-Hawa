@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pahilo Hawa Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f4fdf4;
+      color: #1a4d1a;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0rem 2rem;
+      background-color: #e3f7e3;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 120px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a4d1a;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #2e8b57;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: #145214;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background-color: #e3f7e3;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 128, 0, 0.1);
+      text-align: center;
+      font-weight: 500;
+      color: #1a4d1a;
+      font-size: 1.2rem;
+    }
+
+    .card h2 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #2e8b57;
+    }
+
+    .risk-section {
+      background-color: #e3f7e3;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 128, 0, 0.15);
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .risk-section h2 {
+      color: #2e8b57;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 20px;
+      border-radius: 15px;
+      background: linear-gradient(to right, #00ff00, #ffff00, #ff0000);
+      outline: none;
+      cursor: default;
+      margin-bottom: 1rem;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: #145214;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid white;
+      margin-top: -5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      background: #145214;
+      cursor: pointer;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .risk-label {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #145214;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: #e3f7e3;
+      color: #1a4d1a;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="logo.png" alt="Pahilo Hawa Logo" />
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Landslide Risk Dashboard</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Soil Moisture</h2>
+        <p id="moisture">Loading...</p>
+      </div>
+      <div class="card">
+        <h2>Soil Vibration (Hz)</h2>
+        <p id="vibration">Loading...</p>
+      </div>
+      <div class="card">
+        <h2>Rainfall (mm/hr)</h2>
+        <p id="rainfall">Loading...</p>
+      </div>
+      <div class="card">
+        <h2>Soil Tilt (°)</h2>
+        <p id="tilt">Loading...</p>
+      </div>
+    </div>
+
+    <div class="risk-section">
+      <h2>Landslide Risk Level</h2>
+      <input type="range" id="riskSlider" min="0" max="100" value="0" disabled />
+      <div class="risk-label" id="riskLabel">Safe</div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Pahilo Hawa. All rights reserved.
+  </footer>
+
+  <script>
+    function updateDashboard() {
+      const moisture = Math.floor(Math.random() * 100);
+      const vibration = (Math.random() * 5).toFixed(2);
+      const rainfall = (Math.random() * 100).toFixed(1);
+      const tilt = (Math.random() * 15).toFixed(2);
+
+      document.getElementById("moisture").innerText = moisture + "%";
+      document.getElementById("vibration").innerText = vibration;
+      document.getElementById("rainfall").innerText = rainfall;
+      document.getElementById("tilt").innerText = tilt;
+
+      // Risk calculation example
+      const risk = Math.min(
+        100,
+        0.3 * moisture + 0.2 * rainfall + 1.5 * vibration + 2.5 * tilt
+      );
+
+      const riskSlider = document.getElementById("riskSlider");
+      riskSlider.value = Math.floor(risk);
+
+      const riskLabel = document.getElementById("riskLabel");
+      if (risk > 75) riskLabel.innerText = "Severe Risk – Evacuate!";
+      else if (risk > 50) riskLabel.innerText = "High Risk";
+      else if (risk > 25) riskLabel.innerText = "Moderate Risk";
+      else riskLabel.innerText = "Safe";
+    }
+
+    updateDashboard();
+    setInterval(updateDashboard, 3000);
+  </script>
+</body>
+
+</html>
